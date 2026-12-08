@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHALLENGE LIST by GeP862</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+  <style>
+    /* Ваш существующий CSS остаётся без изменений */
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #1c1c1c;
+      margin: 0;
+      padding: 20px;
+      color: #f0f0f0;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 3.2em;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    #searchInput {
+      display: block;
+      margin: 0 auto 20px auto;
+      padding: 12px 20px;
+      width: 80%;
+      max-width: 600px;
+      font-size: 1.2em;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      background-color: #333;
+      color: #eee;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+      transition: background-color 0.3s;
+    }
+
+    #searchInput:focus {
+      background-color: #444;
+    }
+
+    table {
+      width: 95%;
+      max-width: 1000px;
+      margin: 0 auto 20px auto;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 15px 25px rgba(0,0,0,0.4);
+      background: rgba(40,40,40,0.8);
+    }
+
+    thead {
+      background-color: rgba(60,60,60,0.8);
+    }
+
+    th {
+      padding: 15px;
+      font-size: 1.4em;
+      color: #f0f0f0;
+      font-weight: 600;
+      border-bottom: 2px solid #444;
+      text-transform: uppercase;
+    }
+
+    tbody tr {
+      transition: all 0.4s;
+      cursor: pointer;
+    }
+
+    tbody tr:hover {
+      background-color: rgba(80,80,80,0.8);
+      box-shadow: inset 0 0 10px rgba(255,255,255,0.3);
+      transform: translateY(-4px);
+    }
+
+    td {
+      padding: 15px;
+      vertical-align: middle;
+    }
+
+    td:nth-child(1) {
+      width: 250px;
+      text-align: center;
+    }
+
+    td:nth-child(1) img {
+      display: block;
+      width: 100%;
+      max-width: 250px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+      transition: box-shadow 0.3s, transform 0.3s;
+      cursor: pointer;
+    }
+
+    td:nth-child(1) img:hover {
+      box-shadow: 0 0 30px rgba(255,255,255,0.9);
+      transform: scale(1.07);
+    }
+
+    td:nth-child(2) {
+      padding-left: 20px;
+      font-size: 1.2em;
+    }
+
+    .level-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .level-name {
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #f0f0f0;
+    }
+
+    .level-desc {
+      font-size: 0.95em;
+      color: #ccc;
+    }
+
+    .level-status {
+      margin-top: 8px;
+      font-size: 0.9em;
+      text-transform: uppercase; /* Для текста "Проверен"/"Не проверен" */
+    }
+
+    /* Новые стили для статусов */
+    .checked {
+      color: #4CAF50; /* Зелёный цвет для "Проверен" */
+    }
+
+    .unchecked {
+      color: #F44336; /* Красный цвет для "Не проверен" */
+    }
+
+    @media (max-width: 600px) {
+      td:nth-child(1) {
+        width: 120px;
+      }
+      td:nth-child(1) img {
+        width: 120px;
+        height: 70px;
+      }
+      td:nth-child(2) {
+        font-size: 1em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Каталог уровней — YouTube-видосмотр</h1>
+  <input type="text" id="searchInput" placeholder="Поиск по названию или ID…" />
+
+  <table id="levelsTable">
+    <thead>
+      <tr>
+        <th>Все уровни</th>
+        <th>Информация</th>
+      </tr>
+    </thead>
+    <tbody id="levelsTableBody">
+      <!-- Динамически заполняемый контент -->
+    </tbody>
+  </table>
+
+  <script>
+    // Данные уровней с обновлёнными статусами
+    const levelsData = [
+      {
+        id: 1,
+        name: "U1 - UnNerfed BaBa LyuBa",
+        description: "id:153679683",
+        status: "unchecked", // Изменён на "checked"
+        thumb: "levels/lvl1_thumb.png",
+        youtubeId: "63QYs1m1QFw?si=lroeqQxtandenpeP"
+      },
+      {
+        id: 2,
+        name: "U2 - II Fallen Hope II",
+        description: "id:152158907",
+        status: "unchecked", // Изменён на "checked"
+        thumb: "levels/lvl9_thumb.png",
+        youtubeId: "wmo2rSGQcl8?si=E3M2fGq3nNpTy5sI"
+      },
+      {
+        id: 3,
+        name: "U3 - PRIDUROK TEMPLE",
+        description: "id:153374603",
+        status: "unchecked", // Изменён на "checked"
+        thumb: "levels/lvl8_thumb.png",
+        youtubeId: "wmo2rSGQcl8?si=E3M2fGq3nNpTy5sI"
+      },
+      {
+        id: 4,
+        name: "U4 - Nerfed BaBa Lyuba",
+        description: "id:153679704",
+        status: "unchecked", // Изменён на "checked"
+        thumb: "levels/lvl2_thumb.png",
+        youtubeId: "w3Koux61R0g?si=KS79KOKrFmdAEsuD"
+      },
+      {
+        id: 5,
+        name: "U5 - stereo madness copy",
+        description: "id:153679690:",
+        status: "unchecked", // Изменён на "checked"
+        thumb: "levels/lvl3_thumb.png",
+        youtubeId: "wmo2rSGQcl8?si=E3M2fGq3nNpTy5sI"
+      },
+      {
+        id: 6,
+        name: "U6 - SSW Challenge origin",
+        description: "id:153681039",
+        status: "unchecked", // Изменён на "unchecked"
+        thumb: "levels/lvl4_thumb.png",
+        youtubeId: "av-l9tnH8dc?si=ub8ymU13JYWyFfCy"
+      },
+      {
+        id: 7,
+        name: "U7 - Femboys's Shadow",
+        description: "id:153652105",
+        status: "checked", // Изменён на "checked"
+        thumb: "levels/lvl5_thumb.png",
+        youtubeId: "DY22BL1mR-A?si=FCzSOUfalOd1LNF-"
+      },
+      {
+        id: 8,
+        name: "U8 - FeWBoi Challenge 9",
+        description: "id:151247153",
+        status: "checked", // Изменён на "unchecked"
+        thumb: "levels/lvl19_thumb.png",
+        youtubeId: "xGVaXvDQ6B0"
+      },
+      {
+        id: 9,
+        name: "U9 - HEY",
+        description: "id:153635969",
+        status: "checked", // Изменён на "unchecked"
+        thumb: "levels/lvl20_thumb.png",
+        youtubeId: "xGVaXvDQ6B0"
+      },
+      {
+        id: 10,
+        name: "U10 - FeWBoi Challenge 8",
+        description: "id:150967729",
+        status: "checked", // Изменён на "unchecked"
+        thumb: "levels/lvl6_thumb.png",
+        youtubeId: "xGVaXvDQ6B0"
+      },
+      {
+        id: 11,
+        name: "U11 - challenge 10",
+        description: "id:151401539",
+        status: "checked", // Изменён на "unchecked"
+        thumb: "levels/lvl18_thumb.png",
+        youtubeId: "xGVaXvDQ6B0"
+      },
+      {
+        id: 12,
+        name: "U12 - wave challenge 2",
+        description: "id:145423817",
+        status: "checked", // Изменён на "unchecked"
+        thumb: "levels/lvl17_thumb.png",
+        youtubeId: "xGVaXvDQ6B0"
+      },
+      {
+        id: 13,
+        name: "U13 - invis spam",
+        description: "id:152266623",
+        status: "checked", // Изменён на "unchecked"
+        thumb: "levels/lvl16_thumb.png",
+        youtubeId: "xGVaXvDQ6B0"
+      },
+      {
+        id: 14,
+        name: "U14 - wave challenge 1",
+        description: "id:144514621",
+        status: "checked", // Изменён на "unchecked"
+        thumb: "levels/lvl15_thumb.png",
+        youtubeId: "xGVaXvDQ6B0"
+      },
+      {
+        id: 15,
+        name: "U15 - challenge 6",
+        description: "id:149258662",
+        status: "checked", // Изменён на "unchecked"
+        thumb: "levels/lvl14_thumb.png",
+        youtubeId: "xGVaXvDQ6B0"
+      },
+      {
+        id: 16,
+        name: "U16 - challenge 7",
+        description: "id:150878173",
+        status: "checked", // Изменён на "unchecked"
+        thumb: "levels/lvl13_thumb.png",
+        youtubeId: "xGVaXvDQ6B0"
+      },
+      {
+        id: 17,
+        name: "U17 - challenge 4",
+        description: "id:148348694",
+        status: "checked", // Изменён на "unchecked"
+        thumb: "levels/lvl12_thumb.png",
+        youtubeId: "xGVaXvDQ6B0"
+      },
+      {
+        id: 18,
+        name: "U18 - challenge 5",
+        description: "id:149271302",
+        status: "checked", // Изменён на "unchecked"
+        thumb: "levels/lvl11_thumb.png",
+        youtubeId: "xGVaXvDQ6B0"
+      },
+      {
+        id: 19,
+        name: "U19 - chalaeak",
+        description: "id:152222830",
+        status: "checked", // Изменён на "unchecked"
+        thumb: "levels/lvl10_thumb.png",
+        youtubeId: "xGVaXvDQ6B0"
+      },
+      {
+        id: 20,
+        name: "U20 - challenge 11",
+        description: "id:151519770",
+        status: "checked", // Изменён на "checked"
+        thumb: "levels/lvl7_thumb.png",
+        youtubeId: "aHrF_4O089Y?si=JR5kpywacDkBUEtt"
+      }
+    ];
+
+    // Функция для генерации таблицы уровней
+    function generateLevelsTable() {
+      const tableBody = document.getElementById('levelsTableBody');
+      tableBody.innerHTML = '';
+
+      levelsData.forEach(level => {
+        const row = document.createElement('tr');
+
+        // Ячейка с миниатюрой
+        const thumbCell = document.createElement('td');
+        const img = document.createElement('img');
+        img.src = level.thumb;
+        img.alt = `Уровень ${level.id}`;
+        img.onclick = () => window.open(`https://www.youtube.com/watch?v=${level.youtubeId.split('?')[0]}`, '_blank');
+
+        thumbCell.appendChild(img);
+
+        // Ячейка с информацией
+        const infoCell = document.createElement('td');
+        infoCell.style.cursor = 'pointer';
+        infoCell.onclick = () => window.open(`https://www.youtube.com/watch?v=${level.youtubeId.split('?')[0]}`, '_blank');
+
+        const levelInfo = document.createElement('div');
+        levelInfo.className = 'level-info';
+
+        const levelName = document.createElement('div');
+        levelName.className = 'level-name';
+        levelName.textContent = level.name;
+
+        const levelDesc = document.createElement('div');
+        levelDesc.className = 'level-desc';
+        levelDesc.textContent = level.description;
+
+        const levelStatus = document.createElement('div');
+        levelStatus.className = 'level-status ' + level.status;
+
+        // Определяем текст статуса
+        if (level.status === 'checked') {
+          levelStatus.textContent = 'Проверен';
+        } else {
+          levelStatus.textContent = 'Не проверен';
+        }
+
+        levelInfo.appendChild(levelName);
+        levelInfo.appendChild(levelDesc);
+        levelInfo.appendChild(levelStatus);
+
+        infoCell.appendChild(levelInfo);
+
+        row.appendChild(thumbCell);
+        row.appendChild(infoCell);
+        tableBody.appendChild(row);
+      });
+    }
+
+    // Функция поиска
+    function searchLevels() {
+      const filter = document.getElementById('searchInput').value.toLowerCase();
+      const rows = document.querySelectorAll('#levelsTable tbody tr');
+
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        const name = row.querySelector('.level-name')?.textContent.toLowerCase() || '';
+        if (text.includes(filter) || name.includes(filter)) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    // Инициализация
+    document.addEventListener('DOMContentLoaded', function() {
+      generateLevelsTable();
+      document.getElementById('searchInput').addEventListener('keyup', searchLevels);
+    });
+  </script>
+</body>
+</html>
